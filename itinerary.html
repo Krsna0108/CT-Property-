@@ -1,0 +1,672 @@
+<title>Cape Winelands &amp; Cape Town</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --ground:#F6F8F1;
+    --surface:#FFFFFF;
+    --surface-2:#EEF2E6;
+    --ink:#20291F;
+    --ink-soft:#57634F;
+    --ink-faint:#8B9683;
+    --line:rgba(32,41,31,0.13);
+
+    --accent:#D6456F;
+    --accent-soft:#FBE1E9;
+    --accent-ink:#FFFFFF;
+
+    --fynbos:#2F7A4B;
+    --fynbos-soft:#DFF0E1;
+
+    --gold:#C1932B;
+    --gold-soft:#F6E9C9;
+
+    --jacaranda:#8457B3;
+    --jacaranda-soft:#EFE5F7;
+
+    --ocean:#1E7FB0;
+    --ocean-soft:#DCEFF6;
+
+    --shadow:0 18px 40px -22px rgba(32,41,31,0.28);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 600px at 12% -8%, color-mix(in srgb, var(--fynbos) 9%, transparent), transparent 60%),
+      radial-gradient(900px 520px at 100% 6%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 55%),
+      radial-gradient(800px 500px at 60% 100%, color-mix(in srgb, var(--ocean) 8%, transparent), transparent 55%),
+      var(--ground);
+    color:var(--ink);
+    font-family:'Work Sans', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3,h4{font-family:'Fraunces', Georgia, serif; margin:0; text-wrap:balance;}
+  .mono{font-family:'Space Mono', ui-monospace, monospace;}
+  ::selection{background:var(--accent); color:var(--accent-ink);}
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--ground) 86%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px; gap:16px;}
+  .topnav .brand{font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; white-space:nowrap;}
+  .topnav .links{display:flex; gap:18px; overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none;}
+  .topnav .links::-webkit-scrollbar{display:none;}
+  .topnav .links a{
+    font-size:.8rem; letter-spacing:.03em; text-transform:uppercase; text-decoration:none;
+    color:var(--ink-soft); white-space:nowrap; padding:4px 2px; border-bottom:2px solid transparent;
+  }
+  .topnav .links a:hover{color:var(--ink); border-color:var(--gold);}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; overflow:hidden; padding:64px 0 40px;}
+  .hero-content{position:relative; z-index:1;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono', monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--fynbos); background:var(--fynbos-soft); border-radius:999px; padding:6px 14px 6px 10px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--fynbos);}
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.2rem); font-weight:600; letter-spacing:-.01em; line-height:1.02;
+    color:var(--ink);
+  }
+  .hero h1 em{font-style:italic; font-weight:400; color:var(--accent);}
+  .hero-sub{
+    margin-top:18px; max-width:46ch; color:var(--ink-soft); font-size:1.05rem;
+  }
+  .hero-meta{
+    margin-top:36px; display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .meta-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:14px 18px; min-width:118px; box-shadow:var(--shadow);
+  }
+  .meta-card .label{font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint);}
+  .meta-card .value{font-family:'Space Mono', monospace; font-size:1.3rem; margin-top:4px; color:var(--ink);}
+  .meta-card .value small{font-size:.62rem; font-family:'Work Sans',sans-serif; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; margin-left:4px;}
+
+  .skyline{width:100%; height:auto; margin-top:44px; opacity:.95;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:56px 0;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:28px; flex-wrap:wrap;}
+  .section-head .num{font-family:'Space Mono', monospace; color:var(--gold); font-size:.85rem;}
+  .section-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem); font-weight:600;}
+  .section-head .sub{color:var(--ink-soft); font-size:.92rem; margin-top:2px; width:100%;}
+
+  /* ---------- ROUTE STEPPER ---------- */
+  .route{
+    display:flex; flex-direction:column; gap:0; border:1px solid var(--line); border-radius:18px;
+    background:var(--surface); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .route-row{display:flex; align-items:stretch;}
+  .route-stop{
+    flex:1; display:flex; gap:14px; padding:18px 20px; position:relative;
+  }
+  .route-stop + .route-stop{border-top:1px solid var(--line);}
+  .route-marker{
+    display:flex; flex-direction:column; align-items:center; flex-shrink:0; padding-top:3px;
+  }
+  .route-marker .pin{
+    width:11px; height:11px; border-radius:50%; background:var(--place-accent, var(--accent));
+    box-shadow:0 0 0 4px var(--place-halo, var(--accent-soft));
+    flex-shrink:0;
+  }
+  .route-marker .stem{flex:1; width:2px; background:var(--line); margin-top:4px;}
+  .route-stop:last-child .stem{display:none;}
+  .route-body{flex:1; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 16px;}
+  .route-place{font-family:'Fraunces', serif; font-weight:600; font-size:1.08rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .route-dates{font-family:'Space Mono', monospace; font-size:.78rem; color:var(--ink-soft);}
+
+  .badge-home{
+    font-family:'Space Mono',monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase;
+    background:var(--ocean-soft); color:var(--ocean); padding:3px 9px; border-radius:999px;
+  }
+
+  /* ---------- STAY CARD ---------- */
+  .stay{
+    display:grid; grid-template-columns:1fr auto; gap:0; border-radius:18px; overflow:hidden;
+    background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); margin-bottom:18px;
+    position:relative;
+  }
+  .stay-main{padding:24px 24px 22px; grid-column:1/2;}
+  .stay-tag{
+    font-family:'Space Mono',monospace; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--fynbos); background:var(--fynbos-soft); display:inline-block; padding:4px 10px; border-radius:999px;
+    margin-bottom:10px;
+  }
+  .stay h3{font-size:1.4rem; font-weight:600;}
+  .stay-addr{color:var(--ink-soft); font-size:.92rem; margin-top:6px; max-width:44ch;}
+  .stay-dates{
+    display:flex; gap:26px; margin-top:16px; flex-wrap:wrap;
+  }
+  .stay-date .k{font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint);}
+  .stay-date .v{font-family:'Space Mono',monospace; font-size:.95rem; margin-top:3px;}
+  .stay-actions{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .btn-link{
+    display:inline-flex; align-items:center; gap:6px; background:var(--place-accent, var(--accent)); color:#fff;
+    text-decoration:none; font-size:.82rem; font-weight:600; padding:9px 16px; border-radius:999px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-link:hover{transform:translateY(-1px); box-shadow:0 8px 18px -8px var(--place-accent, var(--accent));}
+  .pack-tag{
+    display:inline-flex; align-items:center; gap:5px; font-size:.78rem; color:var(--ink-soft);
+    background:var(--surface-2); border:1px solid var(--line); padding:6px 11px; border-radius:999px;
+  }
+  .stay-nights{
+    grid-column:2/3; background:var(--surface-2); border-left:1px dashed var(--line);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px 22px;
+    position:relative; min-width:104px;
+  }
+  .stay-nights .n{font-family:'Space Mono',monospace; font-size:2rem; font-weight:700; color:var(--gold); line-height:1;}
+  .stay-nights .lbl{font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint); margin-top:4px; text-align:center;}
+  .stay-nights::before, .stay-nights::after{
+    content:""; position:absolute; left:-8px; width:16px; height:16px; border-radius:50%; background:var(--ground);
+  }
+  .stay-nights::before{top:-8px;}
+  .stay-nights::after{bottom:-8px;}
+
+  @media (max-width:560px){
+    .stay{grid-template-columns:1fr;}
+    .stay-nights{grid-column:1/2; flex-direction:row; gap:8px; border-left:none; border-top:1px dashed var(--line); padding:12px 24px;}
+    .stay-nights::before,.stay-nights::after{display:none;}
+  }
+
+  /* ---------- DAY CARDS ---------- */
+  .days{margin-top:22px; display:flex; flex-direction:column; gap:14px;}
+  .day{
+    display:grid; grid-template-columns:84px 1fr; gap:18px; border:1px solid var(--line); background:var(--surface);
+    border-radius:14px; padding:18px 20px;
+  }
+  .day-date{text-align:center; border-right:1px dashed var(--line); padding-right:16px;}
+  .day-date .dow{font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint);}
+  .day-date .dom{font-family:'Fraunces',serif; font-size:1.9rem; font-weight:600; color:var(--place-accent, var(--ink)); line-height:1.1;}
+  .day-body h4{font-size:1rem; font-weight:600; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .day-body .loc{color:var(--ink-faint); font-weight:400; font-size:.82rem;}
+  .badge-free{
+    font-family:'Space Mono',monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase;
+    background:var(--gold-soft); color:var(--gold); padding:3px 9px; border-radius:999px;
+  }
+  .acts{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+  .acts li{display:flex;}
+  .act-chip{
+    display:inline-flex; align-items:center; gap:6px; font-size:.85rem; text-decoration:none; color:var(--ink);
+    background:var(--surface-2); border:1px solid var(--line); padding:7px 13px; border-radius:999px;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  a.act-chip:hover{border-color:var(--place-accent, var(--accent)); background:color-mix(in srgb, var(--place-accent, var(--accent)) 12%, var(--surface-2));}
+  .act-chip.plain{cursor:default;}
+  .act-chip .go{width:10px; height:10px; opacity:.55; flex-shrink:0;}
+  .day.tbc .day-body h4{color:var(--ink-faint); font-style:italic; font-weight:400;}
+  .day.tbc{border-style:dashed;}
+
+  /* ---------- WINE TRAM ---------- */
+  .tram-card{
+    border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:var(--shadow);
+    padding:28px 26px; margin-top:8px;
+  }
+  .tram-head{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;}
+  .tram-head h3{font-size:1.5rem;}
+  .tram-total{
+    text-align:right;
+  }
+  .tram-total .k{font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint);}
+  .tram-total .v{font-family:'Space Mono',monospace; font-size:1.3rem; color:var(--gold); font-weight:700;}
+
+  .costs{
+    display:grid; grid-template-columns:1fr auto; gap:6px 18px; margin-top:20px; padding-top:18px;
+    border-top:1px dashed var(--line); font-size:.88rem;
+  }
+  .costs .item{color:var(--ink-soft);}
+  .costs .amt{font-family:'Space Mono',monospace; text-align:right;}
+  .costs .item.total, .costs .amt.total{color:var(--ink); font-weight:700; padding-top:6px; border-top:1px solid var(--line); margin-top:4px;}
+
+  .timeline{margin-top:26px; display:flex; flex-direction:column;}
+  .tl-item{display:grid; grid-template-columns:78px 22px 1fr; gap:0;}
+  .tl-time{font-family:'Space Mono',monospace; font-size:.78rem; color:var(--ink-soft); padding:14px 10px 14px 0; text-align:right;}
+  .tl-rail{display:flex; flex-direction:column; align-items:center;}
+  .tl-rail .node{width:11px; height:11px; border-radius:50%; margin-top:16px; flex-shrink:0;}
+  .tl-rail .line{flex:1; width:2px; background:var(--line);}
+  .tl-item:last-child .tl-rail .line{display:none;}
+  .tl-item.stop .tl-rail .node{background:var(--gold);}
+  .tl-item.transit .tl-rail .node{background:var(--ink-faint); width:7px; height:7px; margin-top:18px;}
+  .tl-content{padding:12px 0 12px 16px;}
+  .tl-item.transit .tl-content{padding:6px 0 6px 16px; color:var(--ink-faint); font-size:.82rem; font-style:italic;}
+  .tl-content .name{font-weight:600; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .tl-content .name a{color:var(--gold); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--gold) 45%, transparent);}
+  .tl-content .name a:hover{color:var(--accent); border-color:var(--accent);}
+  .tl-content .desc{color:var(--ink-soft); font-size:.85rem; margin-top:3px;}
+  .tl-content .tags{margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;}
+  .tl-content .tags span{
+    font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint);
+    background:var(--surface-2); padding:2px 8px; border-radius:999px;
+  }
+
+  /* ---------- WAYPOINT (home stretch) ---------- */
+  .waypoint{
+    display:flex; gap:18px; align-items:center; border:1px solid var(--line); border-radius:18px;
+    background:var(--place-soft, var(--surface-2)); padding:22px 26px; box-shadow:var(--shadow);
+  }
+  .waypoint .icon{
+    width:46px; height:46px; border-radius:50%; background:var(--place-accent, var(--accent));
+    display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0;
+  }
+  .waypoint .icon svg{width:22px; height:22px;}
+  .waypoint h3{font-size:1.2rem; font-weight:600;}
+  .waypoint p{color:var(--ink-soft); margin:4px 0 0; font-size:.9rem;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:56px 0 80px; text-align:center;}
+  footer .sign{font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem; color:var(--ink-soft);}
+  footer .note{margin-top:10px; color:var(--ink-faint); font-size:.82rem;}
+
+  .divider{height:1px; background:var(--line); margin:0;}
+</style>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="brand">Cape &amp; Winelands</div>
+    <div class="links">
+      <a href="#route">Route</a>
+      <a href="#stellenbosch">Stellenbosch</a>
+      <a href="#wine-tram">Wine Tram</a>
+      <a href="#cape-town-1">Cape Town</a>
+      <a href="#jacobsbaai">Jacobsbaai</a>
+      <a href="#tamboerskloof">Tamboerskloof</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-content">
+    <div class="eyebrow"><span class="dot"></span> 13 Dec 2026 &mdash; 2 Jan 2027</div>
+    <h1>Cape Town<br><em>&amp; the Winelands</em></h1>
+    <p class="hero-sub">Twenty nights across the city, the mountains, and the vineyards &mdash; wine trams, birthday-month freebies, botanical gardens, a stretch back home in Jacobsbaai, and a lot of good lunches.</p>
+
+    <div class="hero-meta">
+      <div class="meta-card"><div class="label">Countdown</div><div class="value" id="countdown">&mdash;</div></div>
+      <div class="meta-card"><div class="label">Stays</div><div class="value">5 <small>bookings</small></div></div>
+      <div class="meta-card"><div class="label">Wine Estates</div><div class="value">3 <small>on the tram</small></div></div>
+      <div class="meta-card"><div class="label">Home</div><div class="value" style="font-size:1.05rem;">Jacobsbaai</div></div>
+    </div>
+
+    <svg class="skyline" viewBox="0 0 880 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 120 L60 120 L95 70 L120 95 L150 40 L175 80 L210 60 L260 100 L300 55 L340 90 L400 30 L470 85 L520 60 L560 100 L610 75 L660 110 L710 65 L760 95 L810 50 L880 120 L880 140 L0 140 Z" fill="var(--surface-2)"/>
+      <path d="M120 95 L150 40 L280 40 L310 95 Z" fill="var(--fynbos-soft)" opacity="0.9"/>
+      <circle cx="770" cy="30" r="20" fill="var(--gold)" opacity="0.55"/>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="route">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>The Route</h2>
+      <div class="sub">Five stays across four towns &mdash; plus a stretch back home in Jacobsbaai in the middle.</div>
+    </div>
+
+    <div class="route">
+      <div class="route-row"><div class="route-stop" style="--place-accent:var(--accent); --place-halo:var(--accent-soft);">
+        <div class="route-marker"><div class="pin"></div><div class="stem"></div></div>
+        <div class="route-body"><div class="route-place">Cape Town &mdash; Breakwater Lodge</div><div class="route-dates">13 &rarr; 14 Dec</div></div>
+      </div></div>
+      <div class="route-row"><div class="route-stop" style="--place-accent:var(--fynbos); --place-halo:var(--fynbos-soft);">
+        <div class="route-marker"><div class="pin"></div><div class="stem"></div></div>
+        <div class="route-body"><div class="route-place">Stellenbosch</div><div class="route-dates">14 &rarr; 16 Dec</div></div>
+      </div></div>
+      <div class="route-row"><div class="route-stop" style="--place-accent:var(--accent); --place-halo:var(--accent-soft);">
+        <div class="route-marker"><div class="pin"></div><div class="stem"></div></div>
+        <div class="route-body"><div class="route-place">Cape Town &mdash; Long Street</div><div class="route-dates">16 &rarr; 20 Dec</div></div>
+      </div></div>
+      <div class="route-row"><div class="route-stop" style="--place-accent:var(--ocean); --place-halo:var(--ocean-soft);">
+        <div class="route-marker"><div class="pin"></div><div class="stem"></div></div>
+        <div class="route-body"><div class="route-place">Jacobsbaai <span class="badge-home">home</span></div><div class="route-dates">20 &rarr; 29 Dec</div></div>
+      </div></div>
+      <div class="route-row"><div class="route-stop" style="--place-accent:var(--jacaranda); --place-halo:var(--jacaranda-soft);">
+        <div class="route-marker"><div class="pin"></div><div class="stem"></div></div>
+        <div class="route-body"><div class="route-place">Tamboerskloof</div><div class="route-dates">29 &rarr; 31 Dec</div></div>
+      </div></div>
+      <div class="route-row"><div class="route-stop" style="--place-accent:var(--accent); --place-halo:var(--accent-soft);">
+        <div class="route-marker"><div class="pin"></div></div>
+        <div class="route-body"><div class="route-place">Cape Town &mdash; Long Street</div><div class="route-dates">31 Dec &rarr; 2 Jan</div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STAY 1: BREAKWATER LODGE -->
+  <section class="section" id="cape-town-0" style="--place-accent:var(--accent);">
+    <div class="section-head"><span class="num">02</span><h2>Cape Town &mdash; Landing Night</h2></div>
+
+    <article class="stay">
+      <div class="stay-main">
+        <span class="stay-tag">Hotel</span>
+        <h3>Protea Hotel Cape Town Waterfront Breakwater Lodge</h3>
+        <p class="stay-addr">V&amp;A Waterfront, Cape Town</p>
+        <div class="stay-dates">
+          <div class="stay-date"><div class="k">Check-in</div><div class="v">Sun 13 Dec &middot; 17:00</div></div>
+          <div class="stay-date"><div class="k">Check-out</div><div class="v">Mon 14 Dec &middot; 11:00</div></div>
+        </div>
+        <div class="stay-actions">
+          <a class="btn-link" href="https://www.marriott.com/en-us/hotels/cptbr-protea-hotel-cape-town-waterfront-breakwater-lodge/overview/" target="_blank" rel="noopener">View hotel <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="stay-nights"><div class="n">1</div><div class="lbl">night</div></div>
+    </article>
+    <p style="color:var(--ink-faint); font-size:.85rem; margin-top:4px;">Just a landing pad &mdash; straight on to Stellenbosch the next day.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STAY 2: STELLENBOSCH -->
+  <section class="section" id="stellenbosch" style="--place-accent:var(--fynbos);">
+    <div class="section-head"><span class="num">03</span><h2>Stellenbosch</h2><div class="sub">Museums, mountains, and a lot of wine.</div></div>
+
+    <article class="stay">
+      <div class="stay-main">
+        <span class="stay-tag">Airbnb</span>
+        <h3>RiverStone Cottage</h3>
+        <p class="stay-addr">Rustenberg Road, Rustenberg Estate, Stellenbosch</p>
+        <div class="stay-dates">
+          <div class="stay-date"><div class="k">Check-in</div><div class="v">Mon 14 Dec &middot; 14:00</div></div>
+          <div class="stay-date"><div class="k">Check-out</div><div class="v">Wed 16 Dec &middot; 10:00</div></div>
+        </div>
+        <div class="stay-actions">
+          <a class="btn-link" href="https://www.airbnb.co.uk/rooms/52644119?source_impression_id=p3_1788098745_P3JJdPsl-5jG71o4" target="_blank" rel="noopener">View listing <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <span class="pack-tag">🧺 Swim costume</span>
+          <span class="pack-tag">🧂 Epsom salts</span>
+        </div>
+      </div>
+      <div class="stay-nights"><div class="n">2</div><div class="lbl">nights</div></div>
+    </article>
+
+    <div class="days">
+      <div class="day">
+        <div class="day-date"><div class="dow">Mon</div><div class="dom">14</div></div>
+        <div class="day-body">
+          <h4>In town <span class="loc">Stellenbosch</span></h4>
+          <ul class="acts">
+            <li><a class="act-chip" href="https://www.visitstellenbosch.org/listing/rupert-museum/" target="_blank" rel="noopener">The Rupert Museum <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://meraki-living.co.za/pages/cafe" target="_blank" rel="noopener">Coffee at Meraki / Blue Crane <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://www.su.ac.za/en/visitors/outdoor/botanical-garden" target="_blank" rel="noopener">Botanical Garden <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://www.su.ac.za/en/visitors" target="_blank" rel="noopener">University campus walk <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-date"><div class="dow">Tue</div><div class="dom">15</div></div>
+        <div class="day-body">
+          <h4>In town <span class="loc">Stellenbosch</span></h4>
+          <ul class="acts">
+            <li><a class="act-chip" href="https://www.trailforks.com/trails/idas-valley-upper-dam-trail/" target="_blank" rel="noopener">Idas Valley Dam walk <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://www.delaire.co.za/estate/the-art-gardens/" target="_blank" rel="noopener">Delaire Graff &mdash; art + views <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://lanzerac.co.za/guest-experience/" target="_blank" rel="noopener">Lanzerac high tea &middot; 2&ndash;4pm <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://stellenbosch.thepottery.co.za/" target="_blank" rel="noopener">Pottery painting <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-date"><div class="dow">Wed</div><div class="dom">16</div></div>
+        <div class="day-body">
+          <h4>In town <span class="loc">Stellenbosch</span></h4>
+          <ul class="acts">
+            <li><a class="act-chip" href="https://winetram.co.za/hop-on-hop-off/orange-line/" target="_blank" rel="noopener">Wine Tram &mdash; Orange Line <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://root44.co.za/home/" target="_blank" rel="noopener">Night Market &mdash; Root 44 <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WINE TRAM -->
+  <section class="section" id="wine-tram" style="--place-accent:var(--gold);">
+    <div class="section-head"><span class="num">04</span><h2>The Orange Line</h2><div class="sub">Full hour-by-hour plan for the Wine Tram day, 16 December.</div></div>
+
+    <div class="tram-card">
+      <div class="tram-head">
+        <h3>Wine Tram &mdash; Hop-On Hop-Off</h3>
+        <div class="tram-total"><div class="k">Estimated total, pp</div><div class="v">R690&ndash;R860</div></div>
+      </div>
+
+      <div class="costs">
+        <div class="item">Wine Tram hop-on hop-off ticket</div><div class="amt">R350</div>
+        <div class="item">Babylonstoren gardens entry</div><div class="amt">Already paid</div>
+        <div class="item">Boschendal deli lunch</div><div class="amt">R180&ndash;R350</div>
+        <div class="item">Plaisir non-alcoholic tasting</div><div class="amt">R60</div>
+        <div class="item total">Estimated total</div><div class="amt total">R690&ndash;R860</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item transit">
+          <div class="tl-time">11:00</div>
+          <div class="tl-rail"><div class="node"></div><div class="line"></div></div>
+          <div class="tl-content">Shuttle to Groot Drakenstein Terminal &middot; 30 min &middot; relax, take photos</div>
+        </div>
+        <div class="tl-item stop">
+          <div class="tl-time">11:30</div>
+          <div class="tl-rail"><div class="node"></div><div class="line"></div></div>
+          <div class="tl-content">
+            <div class="name"><a href="https://babylonstoren.com/visitor-information" target="_blank" rel="noopener">Babylonstoren</a></div>
+            <div class="desc">Gardens walk + greenhouse visit &middot; 60 min &middot; gardens R100 &middot; one of SA's most beautiful estates</div>
+            <div class="tags"><span>Excellent veg options</span></div>
+          </div>
+        </div>
+        <div class="tl-item transit">
+          <div class="tl-time">12:30</div>
+          <div class="tl-rail"><div class="node"></div><div class="line"></div></div>
+          <div class="tl-content">Tram/bus to Boschendal &middot; 30 min &middot; scenic mountain views</div>
+        </div>
+        <div class="tl-item stop">
+          <div class="tl-time">13:00</div>
+          <div class="tl-rail"><div class="node"></div><div class="line"></div></div>
+          <div class="tl-content">
+            <div class="name"><a href="https://boschendal.com/eat/" target="_blank" rel="noopener">Boschendal</a></div>
+            <div class="desc">Lunch at Werf Restaurant or the Deli &middot; 90 min &middot; R180&ndash;R350 &middot; Cape Dutch architecture + lawns</div>
+            <div class="tags"><span>Strong vegetarian menu</span></div>
+          </div>
+        </div>
+        <div class="tl-item transit">
+          <div class="tl-time">14:30</div>
+          <div class="tl-rail"><div class="node"></div><div class="line"></div></div>
+          <div class="tl-content">Bus to Plaisir &middot; 30 min &middot; quiet, scenic estate</div>
+        </div>
+        <div class="tl-item stop">
+          <div class="tl-time">15:00</div>
+          <div class="tl-rail"><div class="node"></div><div class="line"></div></div>
+          <div class="tl-content">
+            <div class="name"><a href="https://wine.co.za/page/page.aspx?PAGEID=1305" target="_blank" rel="noopener">Plaisir de Merle</a></div>
+            <div class="desc">Estate walk + non-alcoholic tasting &middot; 60 min &middot; R60 &middot; peaceful, photogenic</div>
+            <div class="tags"><span>Light snacks</span></div>
+          </div>
+        </div>
+        <div class="tl-item transit">
+          <div class="tl-time">16:00</div>
+          <div class="tl-rail"><div class="node"></div></div>
+          <div class="tl-content">Return to terminal &middot; 30 min &middot; end of tour, arrive back &sim;16:30</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STAY 3: CAPE TOWN LONG ST -->
+  <section class="section" id="cape-town-1" style="--place-accent:var(--accent);">
+    <div class="section-head"><span class="num">05</span><h2>Cape Town</h2><div class="sub">City, coast, and cable car &mdash; plus birthday-month freebies.</div></div>
+
+    <article class="stay">
+      <div class="stay-main">
+        <span class="stay-tag">Airbnb</span>
+        <h3>The Decks</h3>
+        <p class="stay-addr">67 Long Street, Cape Town</p>
+        <div class="stay-dates">
+          <div class="stay-date"><div class="k">Check-in</div><div class="v">Wed 16 Dec &middot; 15:00</div></div>
+          <div class="stay-date"><div class="k">Check-out</div><div class="v">Sun 20 Dec &middot; 11:00</div></div>
+        </div>
+        <div class="stay-actions">
+          <a class="btn-link" href="https://www.airbnb.co.uk/rooms/1528820802257002389?source_impression_id=p3_1788098199_P3nI2GyWPk0XSjJG" target="_blank" rel="noopener">View listing <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <span class="pack-tag">👟 Comfortable shoes</span>
+        </div>
+      </div>
+      <div class="stay-nights"><div class="n">4</div><div class="lbl">nights</div></div>
+    </article>
+
+    <div class="days">
+      <div class="day">
+        <div class="day-date"><div class="dow">Thu</div><div class="dom">17</div></div>
+        <div class="day-body">
+          <h4>In town <span class="loc">Cape Town</span> <span class="badge-free">Free birthday month</span></h4>
+          <ul class="acts">
+            <li><a class="act-chip" href="https://theduckco.co.za/" target="_blank" rel="noopener">The Waterfront Duck Co. <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://www.aquarium.co.za/visit-us" target="_blank" rel="noopener">Two Oceans Aquarium <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://www.waterfront.co.za/attractions/cape-wheel" target="_blank" rel="noopener">Cape Wheel <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://www.waterfront.co.za/attractions/zeitz-mocaa/" target="_blank" rel="noopener">Zeitz MOCAA <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><span class="act-chip plain">Sunset walk on Pierhead</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-date"><div class="dow">Fri</div><div class="dom">18</div></div>
+        <div class="day-body">
+          <h4>In town <span class="loc">Cape Town</span> <span class="badge-free">Free birthday month</span></h4>
+          <ul class="acts">
+            <li><a class="act-chip" href="https://www.tablemountain.net/plan-your-visit/buy-tickets" target="_blank" rel="noopener">Table Mountain Cableway <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://newlandsbrewery.co.za/beer-experience/" target="_blank" rel="noopener">Newlands Brewery tour <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://forries.co.za/" target="_blank" rel="noopener">Lunch at Foresters Arms <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://www.sanbi.org/gardens/kirstenbosch/" target="_blank" rel="noopener">Kirstenbosch Gardens <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="act-chip" href="https://thegalileo.co.za/" target="_blank" rel="noopener">Galileo open-air movie <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day tbc">
+        <div class="day-date"><div class="dow">Sat</div><div class="dom">19</div></div>
+        <div class="day-body">
+          <h4>In town <span class="loc">Cape Town</span></h4>
+          <ul class="acts"><li><span class="act-chip plain">TBC</span></li></ul>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-date"><div class="dow">Sun</div><div class="dom">20</div></div>
+        <div class="day-body">
+          <h4>In town <span class="loc">Cape Town</span></h4>
+          <ul class="acts"><li><span class="act-chip plain">Temple</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- JACOBSBAAI -->
+  <section class="section" id="jacobsbaai" style="--place-accent:var(--ocean); --place-soft:var(--ocean-soft);">
+    <div class="section-head"><span class="num">06</span><h2>Jacobsbaai</h2><div class="sub">Home on the West Coast, between the two Cape Town legs.</div></div>
+
+    <div class="waypoint">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5L12 4l8 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3>Nine nights at home</h3>
+        <p>20&ndash;29 December &middot; nothing to book &mdash; just home, before heading back into town for New Year's Eve.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STAY 4: TAMBOERSKLOOF -->
+  <section class="section" id="tamboerskloof" style="--place-accent:var(--jacaranda);">
+    <div class="section-head"><span class="num">07</span><h2>Tamboerskloof</h2><div class="sub">Back into the city bowl for New Year's Eve.</div></div>
+
+    <article class="stay">
+      <div class="stay-main">
+        <span class="stay-tag">Airbnb</span>
+        <h3>96 New Church Street</h3>
+        <p class="stay-addr">Tamboerskloof, Cape Town</p>
+        <div class="stay-dates">
+          <div class="stay-date"><div class="k">Check-in</div><div class="v">Tue 29 Dec &middot; 15:00</div></div>
+          <div class="stay-date"><div class="k">Check-out</div><div class="v">Thu 31 Dec &middot; 10:00</div></div>
+        </div>
+        <div class="stay-actions">
+          <a class="btn-link" href="https://www.airbnb.co.uk/rooms/1217959127595380735?source_impression_id=p3_1788098352_P3oraw7xgL2BB3zW" target="_blank" rel="noopener">View listing <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="stay-nights"><div class="n">2</div><div class="lbl">nights</div></div>
+    </article>
+
+    <div class="days">
+      <div class="day tbc"><div class="day-date"><div class="dow">Tue</div><div class="dom">29</div></div><div class="day-body"><h4>In town <span class="loc">Tamboerskloof</span></h4><ul class="acts"><li><span class="act-chip plain">TBC</span></li></ul></div></div>
+      <div class="day tbc"><div class="day-date"><div class="dow">Wed</div><div class="dom">30</div></div><div class="day-body"><h4>In town <span class="loc">Tamboerskloof</span></h4><ul class="acts"><li><span class="act-chip plain">TBC</span></li></ul></div></div>
+      <div class="day tbc"><div class="day-date"><div class="dow">Thu</div><div class="dom">31</div></div><div class="day-body"><h4>In town <span class="loc">Tamboerskloof</span></h4><ul class="acts"><li><span class="act-chip plain">TBC &mdash; New Year's Eve</span></li></ul></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STAY 5: CAPE TOWN LONG ST RETURN -->
+  <section class="section" id="cape-town-2" style="--place-accent:var(--accent);">
+    <div class="section-head"><span class="num">08</span><h2>Cape Town &mdash; New Year</h2><div class="sub">Back to The Decks to close out the trip.</div></div>
+
+    <article class="stay">
+      <div class="stay-main">
+        <span class="stay-tag">Airbnb</span>
+        <h3>The Decks</h3>
+        <p class="stay-addr">67 Long Street, Cape Town</p>
+        <div class="stay-dates">
+          <div class="stay-date"><div class="k">Check-in</div><div class="v">Thu 31 Dec &middot; 15:00</div></div>
+          <div class="stay-date"><div class="k">Check-out</div><div class="v">Sat 2 Jan &middot; 11:00</div></div>
+        </div>
+        <div class="stay-actions">
+          <a class="btn-link" href="https://www.airbnb.co.uk/rooms/1528820802257002389?source_impression_id=p3_1788098199_P3nI2GyWPk0XSjJG" target="_blank" rel="noopener">View listing <svg class="go" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <span class="pack-tag">👟 Comfortable shoes</span>
+        </div>
+      </div>
+      <div class="stay-nights"><div class="n">2</div><div class="lbl">nights</div></div>
+    </article>
+
+    <div class="days">
+      <div class="day tbc"><div class="day-date"><div class="dow">Fri</div><div class="dom">1</div></div><div class="day-body"><h4>In town <span class="loc">Cape Town</span></h4><ul class="acts"><li><span class="act-chip plain">TBC &mdash; New Year's Day</span></li></ul></div></div>
+      <div class="day tbc"><div class="day-date"><div class="dow">Sat</div><div class="dom">2</div></div><div class="day-body"><h4>In town <span class="loc">Cape Town</span></h4><ul class="acts"><li><span class="act-chip plain">TBC &mdash; drive home</span></li></ul></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sign">See you in the Cape.</div>
+    <div class="note">Links pulled from public listings &mdash; always worth a quick double-check closer to the date.</div>
+  </footer>
+</main>
+
+<script>
+  (function(){
+    var target = new Date('2026-12-13T00:00:00');
+    var el = document.getElementById('countdown');
+    function update(){
+      var now = new Date();
+      var diff = Math.ceil((target - now) / 86400000);
+      if(diff > 0){ el.innerHTML = diff + ' <small>days</small>'; }
+      else if(diff === 0){ el.innerHTML = 'Today'; }
+      else { el.innerHTML = 'Underway'; }
+    }
+    update();
+  })();
+</script>
